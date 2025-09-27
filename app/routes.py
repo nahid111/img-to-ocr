@@ -32,14 +32,13 @@ async def health_check() -> BaseResponse:
     return BaseResponse(success=True, text=msg)
 
 
-@router.post('/extract-text')
+@router.post('/extract-text', response_model=OCRResponse)
 @limiter.limit(settings.rate_limit)
 async def extract_text(request: Request, image: UploadFile) -> OCRResponse:
     """Extract text from uploaded JPG image.
 
     Args:
-        request: The incoming request
-        image: JPG image file (max 10MB)
+        image - JPG image file (max 10MB)
 
     Returns:
         JSON response with extracted text, confidence score, and processing time

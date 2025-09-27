@@ -50,12 +50,9 @@ class Settings(BaseSettings):
     )
 
     # Google Cloud Configuration
-    google_application_credentials: str | None = Field(
+    gcp_sa_path: str | None = Field(
         default=None,
         description='Path to Google Cloud service account key file',
-    )
-    google_cloud_project: str | None = Field(
-        default=None, description='Google Cloud project ID'
     )
 
     # Logging Configuration

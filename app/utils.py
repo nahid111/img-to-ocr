@@ -44,16 +44,9 @@ def calculate_confidence(texts: list[vision.TextAnnotation] | None) -> float:
 def get_vision_client() -> vision.ImageAnnotatorClient | None:
     """Initialize and return Google Cloud Vision client."""
     # Set Google Cloud credentials if provided
-    if not settings.google_application_credentials:
-        logger.error(
-            'Google Cloud Vision client not initialized: no credentials provided'
-        )
-        return None
-    os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = (
-        settings.google_application_credentials
-    )
-    if settings.google_cloud_project:
-        os.environ['GOOGLE_CLOUD_PROJECT'] = settings.google_cloud_project
+    if settings.gcp_sa_path:
+        os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = settings.gcp_sa_path
+
     try:
         client = vision.ImageAnnotatorClient()
         logger.info('Google Cloud Vision client initialized successfully')
