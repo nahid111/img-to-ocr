@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    command:
+      - /bin/bash
+      - -c
+      - |
+        gunicorn app.main:app --bind 0.0.0.0:8080 --worker-class uvicorn.workers.UvicornWorker --capture-output --log-level debug
+    env_file:
+      - .env
+    restart: unless-stopped
